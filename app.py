@@ -9,7 +9,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime, timedelta
 from path_profile import PATH_PROFILE
-from sample_grants import SAMPLE_GRANTS
+from data_loader import get_grants, get_last_updated
 
 # Page config
 st.set_page_config(
@@ -94,9 +94,16 @@ def get_deadline_class(days):
     else:
         return ""
 
-# Convert sample grants to DataFrame
-df = pd.DataFrame(SAMPLE_GRANTS)
-df['days_until_deadline'] = df['deadline'].apply(get_days_until_deadline)
+# Load grants from Vercel Blob or local
+grants_data = get_grants()
+df = pd.DataFrame(grants_data)
+
+# Calculate days until deadline if not already present
+if 'days_until_deadline' not in df.columns:
+    df['days_until_deadline'] = df['deadline'].apply(get_days_until_deadline)
+
+# Get last update time
+last_updated = get_last_updated()
 
 # Sidebar filters
 st.sidebar.title("🎯 PATH Grants Dashboard")
@@ -181,6 +188,7 @@ filtered_df = filtered_df.sort_values('match_score', ascending=False)
 # Main content
 st.title("🏥 PATH Grants Discovery Dashboard")
 st.markdown("*Automated grant opportunities for global health impact*")
+st.caption(f"📅 Last updated: {last_updated}")
 st.markdown("---")
 
 # KPI row

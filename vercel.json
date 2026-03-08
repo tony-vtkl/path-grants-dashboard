@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "name": "path-grants-dashboard",
+  "env": {
+    "VERCEL_BLOB_URL": "@vercel-blob-url"
+  }
+}
