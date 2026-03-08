@@ -155,12 +155,12 @@ budget_range = st.sidebar.slider(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.info("""
+st.sidebar.info(f"""
 **About PATH:**  
 Global health nonprofit focused on vaccines, maternal health, and digital health innovation.  
 
-**Budget Capacity:** $100K - $50M  
-**Sweet Spot:** $1M - $10M
+**Budget Capacity:** ${PATH_PROFILE.grant_capacity_min/1_000_000:.0f}M - ${PATH_PROFILE.grant_capacity_max/1_000_000:.0f}M  
+**Sweet Spot:** ${PATH_PROFILE.grant_sweet_spot_min/1_000_000:.0f}M - ${PATH_PROFILE.grant_sweet_spot_max/1_000_000:.0f}M
 """)
 
 # Apply filters
